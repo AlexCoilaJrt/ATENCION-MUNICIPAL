@@ -1,0 +1,16 @@
+# =============================================
+# Plantilla de configuración local
+#
+# Copiar este archivo como application-local.properties
+# (mismo directorio) y completar los valores reales.
+# application-local.properties está en .gitignore y NO se versiona.
+# =============================================
+
+# Contraseña de la base de datos PostgreSQL
+spring.datasource.password=CAMBIAR_PASSWORD_BD
+
+# Clave secreta para firmar los tokens JWT (mínimo 32 caracteres)
+jwt.secret=CAMBIAR_SECRETO_JWT_MUY_LARGO_Y_SEGURO
+
+# Token de la API de consulta de DNI (RENIEC / factiliza)
+reniec.api.token=CAMBIAR_TOKEN_RENIEC
