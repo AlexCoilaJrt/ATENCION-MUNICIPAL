@@ -1,0 +1,958 @@
+@import "tailwindcss";
+@import "primeicons/primeicons.css";
+@import "simple-keyboard/build/css/index.css";
+
+/* Override the default dark variant to use the unified class selector */
+@custom-variant dark (&:where(.dark-mode, .dark-mode *));
+
+@theme {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+    body {
+        @apply antialiased text-slate-900;
+        margin: 0;
+        overflow-x: clip;
+    }
+}
+
+/* ANIMACIÓN DE FONDO EXTRAORDINARIA (MESH GRADIENT) */
+.mesh-gradient-bg {
+    background-color: #f8fafc;
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(210,100%,98%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 0%, hsla(214,94%,92%,1) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, hsla(210,100%,98%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 50%, hsla(217,91%,98%,1) 0, transparent 50%),
+        radial-gradient(at 0% 100%, hsla(213,94%,94%,1) 0, transparent 50%), 
+        radial-gradient(at 100% 100%, hsla(214,94%,92%,1) 0, transparent 50%);
+    background-size: 200% 200%;
+    animation: mesh-gradient-animation 15s ease infinite;
+}
+
+.dark-mode .mesh-gradient-bg {
+    background-color: #020617;
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(222,47%,11%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 0%, hsla(217,33%,17%,1) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, hsla(222,47%,11%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 50%, hsla(215,28%,23%,1) 0, transparent 50%),
+        radial-gradient(at 0% 100%, hsla(217,33%,17%,1) 0, transparent 50%), 
+        radial-gradient(at 100% 100%, hsla(222,47%,11%,1) 0, transparent 50%);
+}
+
+@keyframes mesh-gradient-animation {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+/* ANIMACIONES DE ENTRADA PROFESIONALES */
+.animate-premium-entry {
+    animation: premium-entry 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes premium-entry {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+
+/* Los elementos críticos nunca deben quedar invisibles si la animación
+   no llega a ejecutarse (equipos lentos / navegadores con repintado frágil). */
+@media (prefers-reduced-motion: reduce) {
+    .animate-premium-entry {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+}
+
+/* GLASSMORPHISM UTILITY */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark-mode .glass-panel {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* PREMIUM LIGHT/DARK GLASS DIALOGS */
+.custom-dialog.p-dialog {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.custom-dialog .p-dialog-header {
+    background: rgba(255, 255, 255, 0.98) !important;
+    padding: 2.5rem 3rem !important;
+    border-radius: 2rem 2rem 0 0 !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+    color: #1e293b !important;
+}
+
+.dark-mode .custom-dialog .p-dialog-header {
+    background: rgba(15, 23, 42, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    color: white !important;
+}
+
+.custom-dialog .p-dialog-title { 
+    font-weight: 800 !important; 
+    letter-spacing: -0.01em; 
+    text-transform: uppercase; 
+    font-size: 1.4rem !important;
+    color: #10b981 !important; /* Green Institutional Color */
+}
+
+.custom-dialog .p-dialog-content {
+    background: rgba(255, 255, 255, 0.98) !important;
+    padding: 2rem 3rem 3rem 3rem !important;
+    border-radius: 0 0 2rem 2rem !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    border-top: none !important;
+    color: #1e293b !important;
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.dark-mode .custom-dialog .p-dialog-content {
+    background: rgba(15, 23, 42, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-top: none !important;
+    color: white !important;
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8) !important;
+}
+
+.p-dialog-mask {
+    background: rgba(2, 6, 23, 0.3) !important;
+}
+
+.dark-mode .p-dialog-mask {
+    background: rgba(2, 6, 23, 0.9) !important;
+}
+
+.p-dialog-header-icon { 
+    color: rgba(0, 0, 0, 0.3) !important; 
+    transition: all 0.2s ease !important;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    border-radius: 1rem !important;
+}
+
+.p-dialog-header-icon:hover { 
+    background: rgba(0, 0, 0, 0.05) !important; 
+    color: black !important; 
+}
+
+.dark-mode .p-dialog-header-icon {
+    color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.dark-mode .p-dialog-header-icon:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: white !important;
+}
+
+/* PREMIUM FORM INPUTS GLOBAL */
+.custom-dialog input.p-inputtext, 
+.custom-dialog textarea.p-inputtext,
+.custom-dialog .p-textarea,
+.custom-dialog .p-select,
+.custom-dialog .p-multiselect,
+.custom-dialog .p-inputnumber input {
+    background: rgba(0, 0, 0, 0.02) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    color: #1e293b !important;
+    border-radius: 0.75rem !important;
+    padding: 1rem 1.25rem !important;
+    font-family: inherit !important;
+    font-weight: 400 !important;
+    font-size: 0.95rem !important;
+    transition: all 0.2s ease-out !important;
+}
+
+.dark-mode .custom-dialog input.p-inputtext, 
+.dark-mode .custom-dialog textarea.p-inputtext,
+.dark-mode .custom-dialog .p-textarea,
+.dark-mode .custom-dialog .p-select,
+.dark-mode .custom-dialog .p-multiselect,
+.dark-mode .custom-dialog .p-inputnumber input {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: white !important;
+}
+
+.custom-dialog input.p-inputtext:hover,
+.custom-dialog .p-select:hover,
+.custom-dialog .p-textarea:hover {
+    background: rgba(0, 0, 0, 0.04) !important;
+    border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+.dark-mode .custom-dialog input.p-inputtext:hover,
+.dark-mode .custom-dialog .p-select:hover,
+.dark-mode .custom-dialog .p-textarea:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.custom-dialog input.p-inputtext:focus,
+.custom-dialog .p-select-focus,
+.custom-dialog .p-textarea:focus {
+    border-color: #10b981 !important;
+    background: rgba(16, 185, 129, 0.05) !important;
+    box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.3) !important;
+    outline: none !important;
+}
+
+/* CUSTOM SCROLLBAR FOR DIALOGS */
+.p-dialog-content::-webkit-scrollbar { width: 5px; }
+.p-dialog-content::-webkit-scrollbar-track { background: transparent; }
+.p-dialog-content::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.15); border-radius: 10px; }
+.dark-mode .p-dialog-content::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); }
+.p-dialog-content { scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, 0.15) transparent; }
+.dark-mode .p-dialog-content { scrollbar-color: rgba(255, 255, 255, 0.1) transparent; }
+
+/* DROPDOWN PANELS GLASS */
+.p-select-overlay, .p-multiselect-overlay {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(25px) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    border-radius: 1.5rem !important;
+    padding: 0.5rem !important;
+    margin-top: 5px !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+}
+
+.dark-mode .p-select-overlay, .dark-mode .p-multiselect-overlay {
+    background: rgba(15, 23, 42, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6) !important;
+}
+
+.p-select-list-item, .p-multiselect-list-item {
+    color: rgba(0,0,0,0.7) !important;
+    border-radius: 1rem !important;
+    padding: 0.75rem 1rem !important;
+    transition: all 0.2s !important;
+}
+
+.dark-mode .p-select-list-item, .dark-mode .p-multiselect-list-item {
+    color: rgba(255,255,255,0.7) !important;
+}
+
+.p-select-list-item:hover, .p-multiselect-list-item:hover {
+    background: rgba(0,0,0,0.04) !important;
+    color: black !important;
+}
+
+.dark-mode .p-select-list-item:hover, .dark-mode .p-multiselect-list-item:hover {
+    background: rgba(255,255,255,0.05) !important;
+    color: white !important;
+}
+
+.p-select-list-item-selected {
+    background: rgba(16, 185, 129, 0.1) !important;
+    color: #10b981 !important;
+}
+
+/* --------------------------------------------------
+   INSTITUTIONAL GREEN COLOR THEME FOR ALL FORMS
+   -------------------------------------------------- */
+.p-dialog-title,
+.p-dialog-header,
+.premium-dialog h1, .premium-dialog h2, .premium-dialog h3, .premium-dialog h4,
+.custom-dialog h1, .custom-dialog h2, .custom-dialog h3,
+label, 
+.form-label, 
+.premium-dialog label, 
+.custom-dialog label,
+.p-float-label label {
+    color: #10b981 !important; /* Green Institutional Color */
+}
+
+/* Focus and inputs effects with green */
+.custom-dialog input.p-inputtext:focus,
+.custom-dialog .p-select-focus,
+.custom-dialog .p-textarea:focus,
+.premium-dialog input:focus,
+.premium-dialog textarea:focus,
+.premium-dialog select:focus {
+    border-color: #10b981 !important;
+    background: rgba(16, 185, 129, 0.05) !important;
+    box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.3) !important;
+}
+
+/* ==================================================
+   GLOBAL DAY MODE (LIGHT THEME) OVERRIDES
+   Activates when .dark-mode is NOT present on root
+   ================================================== */
+
+/* Global input placeholder overrides for light mode */
+html:not(.dark-mode) input::placeholder,
+html:not(.dark-mode) textarea::placeholder {
+    color: rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Background overlay rules on all landing pages, login, reception, totem, display */
+html:not(.dark-mode) .bg-slate-950\/70,
+html:not(.dark-mode) .bg-slate-950\/60,
+html:not(.dark-mode) .bg-slate-950\/45,
+html:not(.dark-mode) .bg-slate-950\/40,
+html:not(.dark-mode) .bg-slate-900\/80 {
+    background-color: rgba(226, 232, 240, 0.85) !important;
+}
+
+html:not(.dark-mode) .bg-gradient-to-br.from-slate-950,
+html:not(.dark-mode) .bg-gradient-to-br.from-emerald-950 {
+    background-image: linear-gradient(to bottom right, rgba(226, 232, 240, 0.95), rgba(203, 213, 225, 0.8)) !important;
+}
+
+html:not(.dark-mode) .bg-gradient-to-t.from-slate-950 {
+    background-image: linear-gradient(to top, #cbd5e1, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.2)) !important;
+}
+
+/* Glass card components in Day Mode */
+html:not(.dark-mode) .bg-white\/5,
+html:not(.dark-mode) .bg-slate-900\/40,
+html:not(.dark-mode) .bg-emerald-900\/40,
+html:not(.dark-mode) .bg-slate-950\/80 {
+    background-color: rgba(255, 255, 255, 0.90) !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 20px 40px -15px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03) !important;
+}
+
+html:not(.dark-mode) .bg-black\/20 {
+    background-color: rgba(0, 0, 0, 0.03) !important;
+    border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+html:not(.dark-mode) .bg-black\/40 {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html:not(.dark-mode) .bg-white\/10 {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Border adjustments */
+html:not(.dark-mode) .border-white\/5 {
+    border-color: rgba(15, 23, 42, 0.06) !important;
+}
+html:not(.dark-mode) .border-white\/10 {
+    border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html:not(.dark-mode) .border-white\/20 {
+    border-color: rgba(15, 23, 42, 0.18) !important;
+}
+html:not(.dark-mode) .border-slate-100 {
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+html:not(.dark-mode) .border-slate-200 {
+    border-color: rgba(15, 23, 42, 0.14) !important;
+}
+html:not(.dark-mode) .border-slate-800,
+html:not(.dark-mode) .border-slate-900 {
+    border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+/* Premium shadows in Day Mode */
+html:not(.dark-mode) .shadow-xl {
+    box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04) !important;
+}
+html:not(.dark-mode) .shadow-2xl {
+    box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Fix toggle buttons inside custom-dialog and premium-dialog in day mode */
+html:not(.dark-mode) .custom-dialog button:not([class*="bg-emerald-"]):not([class*="bg-green-"]):not([class*="bg-cyan-"]):not([class*="bg-emerald-600"]),
+html:not(.dark-mode) .premium-dialog button:not([class*="bg-emerald-"]):not([class*="bg-green-"]):not([class*="bg-cyan-"]):not([class*="bg-emerald-600"]) {
+    color: #475569 !important; /* slate-600 */
+}
+
+/* Typography adaptiveness (selective text override to not break colored buttons) */
+html:not(.dark-mode) .text-white:not(
+  button, 
+  .p-button, 
+  [class*="bg-emerald-"], 
+  [class*="bg-green-"], 
+  [class*="bg-blue-"], 
+  [class*="bg-indigo-"], 
+  [class*="bg-purple-"], 
+  [class*="bg-red-"], 
+  [class*="bg-rose-"], 
+  [class*="bg-amber-"], 
+  [class*="bg-orange-"], 
+  [class*="bg-teal-"], 
+  [class*="bg-sky-"],
+  [class*="bg-emerald-"] *, 
+  [class*="bg-green-"] *, 
+  [class*="bg-blue-"] *, 
+  [class*="bg-indigo-"] *, 
+  [class*="bg-purple-"] *, 
+  [class*="bg-red-"] *, 
+  [class*="bg-rose-"] *, 
+  [class*="bg-amber-"] *, 
+  [class*="bg-orange-"] *, 
+  [class*="bg-teal-"] *, 
+  [class*="bg-sky-"] *
+) {
+    color: #0f172a !important;
+}
+
+html:not(.dark-mode) .text-white\/95 { color: #0f172a !important; }
+html:not(.dark-mode) .text-white\/90 { color: #1e293b !important; }
+html:not(.dark-mode) .text-white\/85 { color: #1e293b !important; }
+html:not(.dark-mode) .text-white\/80 { color: #334155 !important; }
+html:not(.dark-mode) .text-white\/75 { color: #334155 !important; }
+html:not(.dark-mode) .text-white\/70 { color: #475569 !important; }
+html:not(.dark-mode) .text-white\/65 { color: #475569 !important; }
+html:not(.dark-mode) .text-white\/60 { color: #475569 !important; }
+html:not(.dark-mode) .text-white\/55 { color: #64748b !important; }
+html:not(.dark-mode) .text-white\/50 { color: #64748b !important; }
+html:not(.dark-mode) .text-white\/45 { color: #64748b !important; }
+html:not(.dark-mode) .text-white\/40 { color: #708090 !important; }
+html:not(.dark-mode) .text-white\/35 { color: #708090 !important; }
+html:not(.dark-mode) .text-white\/30 { color: #8f9fa9 !important; }
+html:not(.dark-mode) .text-white\/25 { color: #a0aec0 !important; }
+html:not(.dark-mode) .text-white\/20 { color: #a0aec0 !important; }
+html:not(.dark-mode) .text-white\/15 { color: #cbd5e1 !important; }
+html:not(.dark-mode) .text-white\/10 { color: #cbd5e1 !important; }
+html:not(.dark-mode) .text-white\/5  { color: #e2e8f0 !important; }
+
+html:not(.dark-mode) .text-white\/50 { color: #64748b !important; }
+html:not(.dark-mode) .text-slate-50  { color: #0f172a !important; }
+html:not(.dark-mode) .text-slate-100 { color: #1e293b !important; }
+html:not(.dark-mode) .text-slate-200 { color: #334155 !important; }
+html:not(.dark-mode) .text-slate-300 { color: #475569 !important; }
+html:not(.dark-mode) .text-slate-400 { color: #64748b !important; }
+
+html:not(.dark-mode) .text-emerald-100,
+html:not(.dark-mode) .text-emerald-200,
+html:not(.dark-mode) .text-emerald-300,
+html:not(.dark-mode) .text-emerald-400,
+html:not(.dark-mode) .text-emerald-400\/60,
+html:not(.dark-mode) .text-emerald-500\/80 {
+    color: #047857 !important;
+}
+html:not(.dark-mode) .text-emerald-50 {
+    color: #065f46 !important;
+}
+
+html:not(.dark-mode) .text-green-100,
+html:not(.dark-mode) .text-green-200,
+html:not(.dark-mode) .text-green-300,
+html:not(.dark-mode) .text-green-400 {
+    color: #15803d !important;
+}
+
+html:not(.dark-mode) .text-teal-100,
+html:not(.dark-mode) .text-teal-200,
+html:not(.dark-mode) .text-teal-300,
+html:not(.dark-mode) .text-teal-400,
+html:not(.dark-mode) .text-teal-200\/70 {
+    color: #0f766e !important;
+}
+
+html:not(.dark-mode) .text-blue-100,
+html:not(.dark-mode) .text-blue-200,
+html:not(.dark-mode) .text-blue-300,
+html:not(.dark-mode) .text-blue-400 {
+    color: #1d4ed8 !important;
+}
+
+html:not(.dark-mode) .text-cyan-100,
+html:not(.dark-mode) .text-cyan-200,
+html:not(.dark-mode) .text-cyan-300,
+html:not(.dark-mode) .text-cyan-400 {
+    color: #0e7490 !important;
+}
+
+html:not(.dark-mode) .text-pink-100,
+html:not(.dark-mode) .text-pink-200,
+html:not(.dark-mode) .text-pink-300,
+html:not(.dark-mode) .text-pink-400 {
+    color: #be185d !important;
+}
+
+html:not(.dark-mode) .text-indigo-100,
+html:not(.dark-mode) .text-indigo-200,
+html:not(.dark-mode) .text-indigo-300,
+html:not(.dark-mode) .text-indigo-400 {
+    color: #4338ca !important;
+}
+
+html:not(.dark-mode) .text-purple-100,
+html:not(.dark-mode) .text-purple-200,
+html:not(.dark-mode) .text-purple-300,
+html:not(.dark-mode) .text-purple-400 {
+    color: #6d28d9 !important;
+}
+
+html:not(.dark-mode) .text-amber-100,
+html:not(.dark-mode) .text-amber-200,
+html:not(.dark-mode) .text-amber-300,
+html:not(.dark-mode) .text-amber-400 {
+    color: #b45309 !important;
+}
+
+html:not(.dark-mode) .text-yellow-100,
+html:not(.dark-mode) .text-yellow-200,
+html:not(.dark-mode) .text-yellow-300,
+html:not(.dark-mode) .text-yellow-400 {
+    color: #a16207 !important;
+}
+
+html:not(.dark-mode) .text-orange-100,
+html:not(.dark-mode) .text-orange-200,
+html:not(.dark-mode) .text-orange-300,
+html:not(.dark-mode) .text-orange-400 {
+    color: #c2410c !important;
+}
+
+html:not(.dark-mode) .text-red-100,
+html:not(.dark-mode) .text-red-200,
+html:not(.dark-mode) .text-red-300,
+html:not(.dark-mode) .text-red-400 {
+    color: #b91c1c !important;
+}
+
+/* Dashboard-specific cards & metrics in Day Mode */
+html:not(.dark-mode) .custom-dialog .p-dialog-content,
+html:not(.dark-mode) .premium-dialog .p-dialog-content,
+html:not(.dark-mode) .custom-dialog .p-dialog-header,
+html:not(.dark-mode) .premium-dialog .p-dialog-header,
+html:not(.dark-mode) .custom-dialog .p-dialog-footer,
+html:not(.dark-mode) .premium-dialog .p-dialog-footer {
+    background-color: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+html:not(.dark-mode) .empresa-logo-box {
+    background-color: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+}
+html:not(.dark-mode) .empresa-logo-preview {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+}
+html:not(.dark-mode) .empresa-logo-empty {
+    color: #64748b !important;
+}
+
+html:not(.dark-mode) .custom-dialog .p-dialog-title,
+html:not(.dark-mode) .premium-dialog .p-dialog-title {
+    color: #1e293b !important;
+}
+
+html:not(.dark-mode) .bg-slate-900 {
+    background-color: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html:not(.dark-mode) .bg-slate-950 {
+    background-color: #f8fafc !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html:not(.dark-mode) .bg-emerald-500\/10 {
+    background-color: rgba(16, 185, 129, 0.08) !important;
+}
+
+html:not(.dark-mode) .bg-red-500\/10 {
+    background-color: rgba(239, 68, 68, 0.08) !important;
+}
+
+/* Floating control buttons (Home etc.) */
+html:not(.dark-mode) button.absolute.bg-white\/10 {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    color: #1e293b !important;
+}
+html:not(.dark-mode) button.absolute.bg-white\/10:hover {
+    background-color: #10b981 !important;
+    color: white !important;
+    border-color: transparent !important;
+}
+
+/* Waiting scanner box in Day Mode */
+html:not(.dark-mode) .bg-emerald-400\/10 {
+    background-color: rgba(16, 185, 129, 0.05) !important;
+    border-color: rgba(16, 185, 129, 0.15) !important;
+}
+html:not(.dark-mode) .bg-emerald-400\/10 p {
+    color: #065f46 !important;
+}
+
+/* Monitores / TV specific carousels */
+html:not(.dark-mode) .tv-carousel-card {
+    background-color: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Dialog headers and overlays inside Dashboard */
+html:not(.dark-mode) .p-dialog-header {
+    background-color: #ffffff;
+    color: #1e293b;
+}
+html:not(.dark-mode) .p-dialog-content,
+html:not(.dark-mode) .p-dialog-footer {
+    background-color: #ffffff;
+    color: #1e293b;
+}
+
+/* Comprehensive background mappings for Day Mode */
+html:not(.dark-mode) .bg-black\/5,
+html:not(.dark-mode) .bg-black\/10,
+html:not(.dark-mode) .bg-black\/15,
+html:not(.dark-mode) .bg-black\/20,
+html:not(.dark-mode) .bg-black\/25,
+html:not(.dark-mode) .bg-black\/30,
+html:not(.dark-mode) .bg-black\/35,
+html:not(.dark-mode) .bg-black\/40,
+html:not(.dark-mode) .bg-black\/45,
+html:not(.dark-mode) .bg-black\/50 {
+    background-color: rgba(0, 0, 0, 0.04) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html:not(.dark-mode) .bg-white\/5 {
+    background-color: rgba(255, 255, 255, 0.75) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+html:not(.dark-mode) .bg-white\/10,
+html:not(.dark-mode) .bg-white\/15,
+html:not(.dark-mode) .bg-white\/20,
+html:not(.dark-mode) .bg-white\/25,
+html:not(.dark-mode) .bg-white\/30,
+html:not(.dark-mode) .bg-white\/35,
+html:not(.dark-mode) .bg-white\/40,
+html:not(.dark-mode) .bg-white\/45,
+html:not(.dark-mode) .bg-white\/50 {
+    background-color: rgba(0, 0, 0, 0.04) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Input elements inside premium overlays in Day Mode (overriding inline styles) */
+html:not(.dark-mode) .custom-dialog input,
+html:not(.dark-mode) .custom-dialog textarea,
+html:not(.dark-mode) .premium-dialog input,
+html:not(.dark-mode) .premium-dialog textarea,
+html:not(.dark-mode) input[style*="background: #111827"],
+html:not(.dark-mode) input[style*="background:#111827"] {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* Table overrides inside custom report tables in Day Mode (overriding inline styles) */
+html:not(.dark-mode) .custom-report-table tr,
+html:not(.dark-mode) .custom-report-table tr:hover,
+html:not(.dark-mode) .custom-report-table tr[style],
+html:not(.dark-mode) .custom-report-table tr[style*="background"] {
+    background: #ffffff !important;
+}
+html:not(.dark-mode) .custom-report-table th,
+html:not(.dark-mode) .custom-report-table th[style],
+html:not(.dark-mode) .custom-report-table th[style*="background"] {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+}
+html:not(.dark-mode) .custom-report-table td,
+html:not(.dark-mode) .custom-report-table td[style],
+html:not(.dark-mode) .custom-report-table td[style*="background"] {
+    background: transparent !important;
+    color: #1e293b !important;
+}
+
+/* Specificity overrides to preserve light typography inside dark-themed hero cards (dark-card) in Day Mode */
+html:not(.dark-mode) .dark-card .text-white,
+html:not(.dark-mode) .dark-card.text-white {
+    color: #ffffff !important;
+}
+html:not(.dark-mode) .dark-card .text-white\/95 { color: rgba(255, 255, 255, 0.95) !important; }
+html:not(.dark-mode) .dark-card .text-white\/90 { color: rgba(255, 255, 255, 0.90) !important; }
+html:not(.dark-mode) .dark-card .text-white\/85 { color: rgba(255, 255, 255, 0.85) !important; }
+html:not(.dark-mode) .dark-card .text-white\/80 { color: rgba(255, 255, 255, 0.80) !important; }
+html:not(.dark-mode) .dark-card .text-white\/75 { color: rgba(255, 255, 255, 0.75) !important; }
+html:not(.dark-mode) .dark-card .text-white\/70 { color: rgba(255, 255, 255, 0.70) !important; }
+html:not(.dark-mode) .dark-card .text-white\/65 { color: rgba(255, 255, 255, 0.65) !important; }
+html:not(.dark-mode) .dark-card .text-white\/60 { color: rgba(255, 255, 255, 0.60) !important; }
+html:not(.dark-mode) .dark-card .text-white\/55 { color: rgba(255, 255, 255, 0.55) !important; }
+html:not(.dark-mode) .dark-card .text-white\/50 { color: rgba(255, 255, 255, 0.50) !important; }
+html:not(.dark-mode) .dark-card .text-white\/45 { color: rgba(255, 255, 255, 0.45) !important; }
+html:not(.dark-mode) .dark-card .text-white\/40 { color: rgba(255, 255, 255, 0.40) !important; }
+html:not(.dark-mode) .dark-card .text-white\/35 { color: rgba(255, 255, 255, 0.35) !important; }
+html:not(.dark-mode) .dark-card .text-white\/30 { color: rgba(255, 255, 255, 0.30) !important; }
+html:not(.dark-mode) .dark-card .text-white\/25 { color: rgba(255, 255, 255, 0.25) !important; }
+html:not(.dark-mode) .dark-card .text-white\/20 { color: rgba(255, 255, 255, 0.20) !important; }
+html:not(.dark-mode) .dark-card .text-white\/15 { color: rgba(255, 255, 255, 0.15) !important; }
+html:not(.dark-mode) .dark-card .text-white\/10 { color: rgba(255, 255, 255, 0.10) !important; }
+html:not(.dark-mode) .dark-card .text-white\/5  { color: rgba(255, 255, 255, 0.05) !important; }
+
+html:not(.dark-mode) .dark-card .text-slate-50  { color: #f8fafc !important; }
+html:not(.dark-mode) .dark-card .text-slate-100 { color: #f1f5f9 !important; }
+html:not(.dark-mode) .dark-card .text-slate-200 { color: #e2e8f0 !important; }
+html:not(.dark-mode) .dark-card .text-slate-300 { color: #cbd5e1 !important; }
+html:not(.dark-mode) .dark-card .text-slate-400 { color: #94a3b8 !important; }
+
+html:not(.dark-mode) .dark-card .text-emerald-100 { color: #d1fae5 !important; }
+html:not(.dark-mode) .dark-card .text-emerald-200 { color: #a7f3d0 !important; }
+html:not(.dark-mode) .dark-card .text-emerald-300 { color: #6ee7b7 !important; }
+html:not(.dark-mode) .dark-card .text-emerald-400 { color: #34d399 !important; }
+html:not(.dark-mode) .dark-card .text-emerald-50  { color: #ecfdf5 !important; }
+
+/* Preserving transparent white backgrounds inside dark-themed hero cards (dark-card) in Day Mode */
+html:not(.dark-mode) .dark-card .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05) !important; }
+html:not(.dark-mode) .dark-card .bg-white\/10 { background-color: rgba(255, 255, 255, 0.10) !important; }
+html:not(.dark-mode) .dark-card .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15) !important; }
+html:not(.dark-mode) .dark-card .bg-white\/20 { background-color: rgba(255, 255, 255, 0.20) !important; }
+html:not(.dark-mode) .dark-card .bg-white\/25 { background-color: rgba(255, 255, 255, 0.25) !important; }
+html:not(.dark-mode) .dark-card .bg-white\/30 { background-color: rgba(255, 255, 255, 0.30) !important; }
+html:not(.dark-mode) .dark-card .bg-white\/35 { background-color: rgba(255, 255, 255, 0.35) !important; }
+html:not(.dark-mode) .dark-card .bg-white\/40 { background-color: rgba(255, 255, 255, 0.40) !important; }
+html:not(.dark-mode) .dark-card .bg-white\/45 { background-color: rgba(255, 255, 255, 0.45) !important; }
+html:not(.dark-mode) .dark-card .bg-white\/50 { background-color: rgba(255, 255, 255, 0.50) !important; }
+
+/* Preserving transparent white borders inside dark-themed hero cards (dark-card) in Day Mode */
+html:not(.dark-mode) .dark-card .border-white\/5 { border-color: rgba(255, 255, 255, 0.05) !important; }
+html:not(.dark-mode) .dark-card .border-white\/10 { border-color: rgba(255, 255, 255, 0.10) !important; }
+html:not(.dark-mode) .dark-card .border-white\/15 { border-color: rgba(255, 255, 255, 0.15) !important; }
+html:not(.dark-mode) .dark-card .border-white\/20 { border-color: rgba(255, 255, 255, 0.20) !important; }
+html:not(.dark-mode) .dark-card .border-white\/30 { border-color: rgba(255, 255, 255, 0.30) !important; }
+
+/* Custom Badge Override for Display TVs in Day Mode */
+html:not(.dark-mode) .dark-card .tv-campaign-badge {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+html:not(.dark-mode) .dark-card .tv-campaign-badge span.text-white {
+    color: #1e293b !important;
+}
+
+/* ============================================================
+   VIRTUAL KEYBOARD — STRUCTURAL ONLY
+   Theme colors are in each component's styles[] array
+   ============================================================ */
+
+/* Container transitions (no color) */
+.premium-keyboard-container {
+    transition: transform 0.3s cubic-bezier(0.1, 0.9, 0.2, 1) !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    z-index: 10000 !important;
+    backdrop-filter: blur(30px) !important;
+    -webkit-backdrop-filter: blur(30px) !important;
+}
+
+/* Reset library background and border on the keyboard wrapper */
+.premium-keyboard-container .simple-keyboard.hg-theme-default {
+    background-color: transparent !important;
+    border-radius: 0 !important;
+    border: none !important;
+    padding: 0.5rem !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+}
+
+/* Row spacing */
+.premium-keyboard-container .simple-keyboard.hg-theme-default .hg-row {
+    gap: 6px !important;
+    margin-bottom: 6px !important;
+    margin-right: 0 !important;
+}
+.premium-keyboard-container .simple-keyboard.hg-theme-default .hg-row:not(:last-child) {
+    margin-bottom: 6px !important;
+}
+.premium-keyboard-container .simple-keyboard.hg-theme-default .hg-row .hg-button:not(:last-child),
+.premium-keyboard-container .simple-keyboard.hg-theme-default .hg-row .hg-button-container {
+    margin-right: 0 !important;
+}
+
+/* Key structural base (NO colors) */
+.premium-keyboard-container .simple-keyboard.hg-theme-default .hg-button {
+    height: 3.2rem !important;
+    border-radius: 8px !important;
+    font-size: 1.2rem !important;
+    font-weight: 500 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+    transition: background 0.08s ease, transform 0.08s ease !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 5px !important;
+    box-sizing: border-box !important;
+    flex-grow: 1 !important;
+    width: auto !important;
+}
+
+/* Alpha layout: indent second row */
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-default .hg-row:nth-child(2),
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-shift .hg-row:nth-child(2) {
+    padding-left: 4% !important;
+    padding-right: 4% !important;
+}
+
+/* Alpha layout: key proportions */
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-default .hg-button.hg-button-bksp,
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-shift .hg-button.hg-button-bksp { flex-grow: 1.4 !important; }
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-default .hg-button.hg-button-enter,
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-shift .hg-button.hg-button-enter { flex-grow: 2 !important; }
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-default .hg-button.hg-button-shift,
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-shift .hg-button.hg-button-shift { flex-grow: 1.4 !important; }
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-default .hg-button.hg-button-numbers,
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-shift .hg-button.hg-button-numbers { flex-grow: 1.5 !important; }
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-default .hg-button.hg-button-space,
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-shift .hg-button.hg-button-space { flex-grow: 6 !important; }
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-default .hg-button.hg-button-emoji,
+.premium-keyboard-container .simple-keyboard.hg-theme-default.hg-layout-shift .hg-button.hg-button-emoji { flex-grow: 1.3 !important; }
+
+/* Tablet/kiosk larger keys */
+@media (min-width: 768px) {
+    .premium-keyboard-container .simple-keyboard.hg-theme-default .hg-button {
+        height: 3.8rem !important;
+        font-size: 1.35rem !important;
+        border-radius: 10px !important;
+    }
+    .premium-keyboard-container .simple-keyboard.hg-theme-default .hg-row {
+        gap: 8px !important;
+        margin-bottom: 8px !important;
+    }
+}
+
+/* ============================================================
+   FLOATING THEME TOGGLE — lifts above keyboard when open
+   ============================================================ */
+body:has(.premium-keyboard-container:not(.translate-y-full)) app-theme-toggle button {
+    bottom: 22rem !important;
+    z-index: 10005 !important;
+}
+@media (min-width: 768px) {
+    body:has(.premium-keyboard-container:not(.translate-y-full)) app-theme-toggle button {
+        bottom: 27rem !important;
+    }
+}
+
+/* ================================================================
+   MULTISELECT PANEL GLOBAL — Fondo solido cuando se monta en body
+   (Cubre PrimeNG v17+ con appendTo="body")
+   ================================================================ */
+
+.p-multiselect-overlay,
+.p-multiselect-panel {
+    background: #1a2332 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.05) !important;
+    overflow: hidden !important;
+    z-index: 99999 !important;
+}
+
+.p-multiselect-overlay .p-multiselect-header,
+.p-multiselect-panel .p-multiselect-header {
+    background: #111d2b !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+    padding: 10px 12px !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+.p-multiselect-overlay .p-multiselect-filter,
+.p-multiselect-panel .p-multiselect-filter,
+.p-multiselect-overlay .p-inputtext,
+.p-multiselect-panel .p-inputtext {
+    background: rgba(255,255,255,0.06) !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    color: white !important;
+    border-radius: 8px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+.p-multiselect-overlay .p-multiselect-items-wrapper,
+.p-multiselect-panel .p-multiselect-items-wrapper,
+.p-multiselect-overlay .p-multiselect-list-wrapper,
+.p-multiselect-panel .p-multiselect-list-wrapper {
+    background: #1a2332 !important;
+    max-height: 240px !important;
+}
+
+.p-multiselect-overlay .p-multiselect-items,
+.p-multiselect-panel .p-multiselect-items {
+    background: #1a2332 !important;
+    padding: 6px !important;
+}
+
+.p-multiselect-overlay .p-multiselect-item,
+.p-multiselect-panel .p-multiselect-item,
+.p-multiselect-overlay .p-multiselect-option {
+    background: transparent !important;
+    color: rgba(255,255,255,0.85) !important;
+    border-radius: 8px !important;
+    padding: 9px 12px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+}
+
+.p-multiselect-overlay .p-multiselect-item:hover,
+.p-multiselect-panel .p-multiselect-item:hover,
+.p-multiselect-overlay .p-multiselect-option:hover {
+    background: rgba(16,185,129,0.15) !important;
+    color: #34d399 !important;
+}
+
+.p-multiselect-overlay .p-multiselect-item.p-highlight,
+.p-multiselect-panel .p-multiselect-item.p-highlight,
+.p-multiselect-overlay .p-multiselect-option.p-selected {
+    background: rgba(16,185,129,0.18) !important;
+    color: #34d399 !important;
+}
+
+.p-multiselect-overlay .p-checkbox .p-checkbox-box,
+.p-multiselect-panel .p-checkbox .p-checkbox-box {
+    background: rgba(255,255,255,0.06) !important;
+    border: 2px solid rgba(255,255,255,0.2) !important;
+    border-radius: 5px !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.p-multiselect-overlay .p-checkbox .p-checkbox-box.p-highlight,
+.p-multiselect-panel .p-checkbox .p-checkbox-box.p-highlight,
+.p-multiselect-overlay .p-checkbox-checked .p-checkbox-box,
+.p-multiselect-panel .p-checkbox-checked .p-checkbox-box {
+    background: #10b981 !important;
+    border-color: #10b981 !important;
+}
+
+.p-multiselect-overlay .p-checkbox .p-checkbox-icon,
+.p-multiselect-panel .p-checkbox .p-checkbox-icon {
+    color: white !important;
+    font-size: 10px !important;
+}
+

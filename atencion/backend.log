@@ -1,0 +1,147 @@
+[INFO] Scanning for projects...
+Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/flywaydb/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/cyclonedx/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/io/github/git-commit-id/maven-metadata.xml
+Progress (1): 255 BProgress (2): 255 B | 234 BProgress (3): 255 B | 234 B | 249 BProgress (4): 255 B | 234 B | 249 B | 243 B                                           Downloaded from central: https://repo.maven.apache.org/maven2/org/cyclonedx/maven-metadata.xml (243 B at 163 B/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/maven-metadata.xml (249 B at 167 B/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/flywaydb/maven-metadata.xml (234 B at 157 B/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/liquibase/maven-metadata.xml
+Downloaded from central: https://repo.maven.apache.org/maven2/io/github/git-commit-id/maven-metadata.xml (255 B at 171 B/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/jooq/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/maven-metadata.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/graalvm/buildtools/maven-metadata.xml
+Progress (1): 242 BProgress (2): 242 B | 398 BProgress (3): 242 B | 398 B | 375 BProgress (4): 242 B | 398 B | 375 B | 394 B                                           Downloaded from central: https://repo.maven.apache.org/maven2/org/graalvm/buildtools/maven-metadata.xml (242 B at 1.6 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-metadata.xml
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/maven-metadata.xml (375 B at 2.3 kB/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/maven-metadata.xml
+Downloaded from central: https://repo.maven.apache.org/maven2/org/jooq/maven-metadata.xml (398 B at 2.4 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/liquibase/maven-metadata.xml (394 B at 2.3 kB/s)
+Progress (1): 3.8 kBProgress (2): 3.8 kB | 3.7 kBProgress (2): 9.3 kB | 3.7 kBProgress (2): 9.3 kB | 7.5 kBProgress (2): 14 kB | 7.5 kB Progress (2): 14 kB | 13 kB Progress (2): 14 kB | 19 kBProgress (2): 14 kB | 20 kB                           Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-metadata.xml (14 kB at 77 kB/s)
+Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/mojo/maven-metadata.xml (20 kB at 115 kB/s)
+[INFO] 
+[INFO] --------------------------< com.pe:atencion >---------------------------
+[INFO] Building atencion 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.4.3:run (default-cli) > test-compile @ atencion >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ atencion ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ atencion ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ atencion ---
+[INFO] skip non existing resourceDirectory C:\Users\alexc\OneDrive\Im�genes\atencionmunicipal\Gestion-Atencion-Municipal\atencion\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atencion ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:3.4.3:run (default-cli) < test-compile @ atencion <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.4.3:run (default-cli) @ atencion ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.3)
+
+2026-08-14T12:01:05.460-05:00  INFO 14464 --- [atencion] [           main] com.pe.atencion.AtencionApplication      : Starting AtencionApplication using Java 21.0.9 with PID 14464 (C:\Users\alexc\OneDrive\Imágenes\atencionmunicipal\Gestion-Atencion-Municipal\atencion\target\classes started by alexc in C:\Users\alexc\OneDrive\Imágenes\atencionmunicipal\Gestion-Atencion-Municipal\atencion)
+2026-08-14T12:01:05.464-05:00  INFO 14464 --- [atencion] [           main] com.pe.atencion.AtencionApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-08-14T12:01:06.793-05:00  INFO 14464 --- [atencion] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-08-14T12:01:07.014-05:00  INFO 14464 --- [atencion] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 207 ms. Found 8 JPA repository interfaces.
+2026-08-14T12:01:08.126-05:00  INFO 14464 --- [atencion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8089 (http)
+2026-08-14T12:01:08.160-05:00  INFO 14464 --- [atencion] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-08-14T12:01:08.160-05:00  INFO 14464 --- [atencion] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.36]
+2026-08-14T12:01:08.259-05:00  INFO 14464 --- [atencion] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-08-14T12:01:08.260-05:00  INFO 14464 --- [atencion] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2685 ms
+2026-08-14T12:01:08.529-05:00  INFO 14464 --- [atencion] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-08-14T12:01:08.747-05:00  INFO 14464 --- [atencion] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.8.Final
+2026-08-14T12:01:08.832-05:00  INFO 14464 --- [atencion] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-08-14T12:01:09.457-05:00  INFO 14464 --- [atencion] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-08-14T12:01:09.525-05:00  INFO 14464 --- [atencion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-08-14T12:01:09.932-05:00  INFO 14464 --- [atencion] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@da22aa
+2026-08-14T12:01:09.933-05:00  INFO 14464 --- [atencion] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-08-14T12:01:10.141-05:00  INFO 14464 --- [atencion] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.7
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-08-14T12:01:12.298-05:00  INFO 14464 --- [atencion] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-08-14T12:01:13.235-05:00  INFO 14464 --- [atencion] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-08-14T12:01:13.604-05:00  INFO 14464 --- [atencion] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-08-14T12:01:17.559-05:00  INFO 14464 --- [atencion] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-08-14T12:01:17.559-05:00  WARN 14464 --- [atencion] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-08-14T12:01:18.253-05:00  INFO 14464 --- [atencion] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8089 (http) with context path '/'
+2026-08-14T12:01:18.265-05:00  INFO 14464 --- [atencion] [           main] com.pe.atencion.AtencionApplication      : Started AtencionApplication in 13.736 seconds (process running for 14.641)
+2026-08-14T12:03:23.422-05:00  INFO 14464 --- [atencion] [nio-8089-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-14T12:03:23.424-05:00  INFO 14464 --- [atencion] [nio-8089-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-08-14T12:03:23.428-05:00  INFO 14464 --- [atencion] [nio-8089-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+2026-08-14T12:05:47.816-05:00  INFO 14464 --- [atencion] [io-8089-exec-10] c.p.a.u.controller.UsuarioController     : POST /api/usuarios/login
+2026-08-14T12:05:47.817-05:00  INFO 14464 --- [atencion] [io-8089-exec-10] c.p.a.u.service.impl.UsuarioServiceImpl  : Intento de login para: admin@municipio.pe
+2026-08-14T12:05:48.195-05:00  INFO 14464 --- [atencion] [io-8089-exec-10] c.p.a.u.service.impl.UsuarioServiceImpl  : Login exitoso para: admin@municipio.pe
+2026-08-14T12:05:49.589-05:00  INFO 14464 --- [atencion] [nio-8089-exec-7] c.p.a.areas.controller.AreaController    : GET /api/areas/arbol/admin - Obtener árbol completo para administración (todas)
+2026-08-14T12:05:49.733-05:00  INFO 14464 --- [atencion] [io-8089-exec-10] c.p.a.areas.controller.AreaController    : GET /api/areas - Obtener todas (page=0, size=100)
+2026-08-14T12:05:49.765-05:00  WARN 14464 --- [atencion] [nio-8089-exec-3] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+2026-08-14T12:07:17.458-05:00  INFO 14464 --- [atencion] [nio-8089-exec-8] c.p.a.u.controller.UsuarioController     : POST /api/usuarios/login
+2026-08-14T12:07:17.458-05:00  INFO 14464 --- [atencion] [nio-8089-exec-8] c.p.a.u.service.impl.UsuarioServiceImpl  : Intento de login para: admin@municipio.pe
+2026-08-14T12:07:17.559-05:00  INFO 14464 --- [atencion] [nio-8089-exec-8] c.p.a.u.service.impl.UsuarioServiceImpl  : Login exitoso para: admin@municipio.pe
+2026-08-14T12:07:17.628-05:00  INFO 14464 --- [atencion] [nio-8089-exec-2] c.p.a.areas.controller.AreaController    : POST /api/areas - Crear área
+2026-08-14T12:07:17.629-05:00  INFO 14464 --- [atencion] [nio-8089-exec-2] c.p.a.a.service.impl.AreaServiceImpl     : Creando nueva área: QA Cierre 20260814120717
+2026-08-14T12:07:17.641-05:00  INFO 14464 --- [atencion] [nio-8089-exec-2] c.p.a.a.s.impl.CodigoAreaGenerator       : Código raíz validado: QA-20260814120717
+2026-08-14T12:07:17.727-05:00  INFO 14464 --- [atencion] [nio-8089-exec-2] c.p.a.a.service.impl.AreaServiceImpl     : Área creada con ID: 27 y código: QA-20260814120717
+2026-08-14T12:07:17.758-05:00  INFO 14464 --- [atencion] [nio-8089-exec-3] c.p.a.u.controller.UsuarioController     : POST /api/usuarios - Crear usuario
+2026-08-14T12:07:17.759-05:00  INFO 14464 --- [atencion] [nio-8089-exec-3] c.p.a.u.service.impl.UsuarioServiceImpl  : Creando usuario: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:07:17.865-05:00  INFO 14464 --- [atencion] [nio-8089-exec-3] c.p.a.u.service.impl.UsuarioServiceImpl  : Usuario creado con ID: 11
+2026-08-14T12:07:17.873-05:00  INFO 14464 --- [atencion] [io-8089-exec-10] c.p.a.u.controller.UsuarioController     : POST /api/usuarios/login
+2026-08-14T12:07:17.874-05:00  INFO 14464 --- [atencion] [io-8089-exec-10] c.p.a.u.service.impl.UsuarioServiceImpl  : Intento de login para: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:07:17.991-05:00  INFO 14464 --- [atencion] [io-8089-exec-10] c.p.a.u.service.impl.UsuarioServiceImpl  : Login exitoso para: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:08:49.235-05:00  INFO 14464 --- [atencion] [nio-8089-exec-4] c.p.a.u.controller.UsuarioController     : POST /api/usuarios/login
+2026-08-14T12:08:49.236-05:00  INFO 14464 --- [atencion] [nio-8089-exec-4] c.p.a.u.service.impl.UsuarioServiceImpl  : Intento de login para: admin@municipio.pe
+2026-08-14T12:08:49.337-05:00  INFO 14464 --- [atencion] [nio-8089-exec-4] c.p.a.u.service.impl.UsuarioServiceImpl  : Login exitoso para: admin@municipio.pe
+2026-08-14T12:08:49.386-05:00  INFO 14464 --- [atencion] [nio-8089-exec-5] c.p.a.u.controller.UsuarioController     : POST /api/usuarios/login
+2026-08-14T12:08:49.387-05:00  INFO 14464 --- [atencion] [nio-8089-exec-5] c.p.a.u.service.impl.UsuarioServiceImpl  : Intento de login para: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:08:49.492-05:00  INFO 14464 --- [atencion] [nio-8089-exec-5] c.p.a.u.service.impl.UsuarioServiceImpl  : Login exitoso para: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:08:49.503-05:00  INFO 14464 --- [atencion] [nio-8089-exec-9] c.p.a.c.controller.CiudadanoController   : POST /api/ciudadanos/extranjero - Carnet: QA1207171
+2026-08-14T12:08:49.504-05:00  INFO 14464 --- [atencion] [nio-8089-exec-9] c.p.a.c.s.impl.CiudadanoServiceImpl      : Registrando extranjero con Carnet de Extranjería: QA1207171
+2026-08-14T12:08:49.513-05:00  INFO 14464 --- [atencion] [nio-8089-exec-9] c.p.a.c.s.impl.CiudadanoServiceImpl      : Extranjero registrado exitosamente: QA1207171 - CIUDADANO PRUEBA
+2026-08-14T12:08:49.525-05:00  INFO 14464 --- [atencion] [nio-8089-exec-6] c.p.a.turnos.controller.TurnoController  : TÓTEM: Generando turno para DNI: QA1207171
+2026-08-14T12:08:49.526-05:00  INFO 14464 --- [atencion] [nio-8089-exec-6] c.p.a.t.service.impl.TurnoServiceImpl    : Generando ticket para ciudadano: QA1207171
+2026-08-14T12:09:01.147-05:00  INFO 14464 --- [atencion] [nio-8089-exec-7] c.p.a.u.controller.UsuarioController     : POST /api/usuarios/login
+2026-08-14T12:09:01.148-05:00  INFO 14464 --- [atencion] [nio-8089-exec-7] c.p.a.u.service.impl.UsuarioServiceImpl  : Intento de login para: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:09:01.267-05:00  INFO 14464 --- [atencion] [nio-8089-exec-7] c.p.a.u.service.impl.UsuarioServiceImpl  : Login exitoso para: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:09:02.520-05:00  INFO 14464 --- [atencion] [io-8089-exec-10] c.p.a.areas.controller.AreaController    : GET /api/areas/27 - Obtener por ID
+2026-08-14T12:09:16.600-05:00  INFO 14464 --- [atencion] [nio-8089-exec-6] c.p.a.u.controller.UsuarioController     : POST /api/usuarios/login
+2026-08-14T12:09:16.601-05:00  INFO 14464 --- [atencion] [nio-8089-exec-6] c.p.a.u.service.impl.UsuarioServiceImpl  : Intento de login para: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:09:16.720-05:00  INFO 14464 --- [atencion] [nio-8089-exec-6] c.p.a.u.service.impl.UsuarioServiceImpl  : Login exitoso para: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:09:28.369-05:00  INFO 14464 --- [atencion] [nio-8089-exec-9] c.p.a.turnos.controller.TurnoController  : DASHBOARD: Funcionario qa.cierre.20260814120717@municipio.pe llamando siguiente
+2026-08-14T12:09:28.370-05:00  INFO 14464 --- [atencion] [nio-8089-exec-9] c.p.a.t.service.impl.TurnoServiceImpl    : Funcionario qa.cierre.20260814120717@municipio.pe llamando siguiente del área 27
+DEBUG: Guardando turno y registrando voz
+2026-08-14T12:09:33.059-05:00  INFO 14464 --- [atencion] [nio-8089-exec-8] c.p.a.turnos.controller.TurnoController  : DASHBOARD: Finalizando ticket ID 77
+2026-08-14T12:09:45.713-05:00  INFO 14464 --- [atencion] [nio-8089-exec-3] c.p.a.turnos.controller.TurnoController  : TÓTEM: Generando turno para DNI: QA1207171
+2026-08-14T12:09:45.714-05:00  INFO 14464 --- [atencion] [nio-8089-exec-3] c.p.a.t.service.impl.TurnoServiceImpl    : Generando ticket para ciudadano: QA1207171
+2026-08-14T12:09:52.770-05:00  INFO 14464 --- [atencion] [nio-8089-exec-1] c.p.a.turnos.controller.TurnoController  : DASHBOARD: Funcionario qa.cierre.20260814120717@municipio.pe llamando siguiente
+2026-08-14T12:09:52.771-05:00  INFO 14464 --- [atencion] [nio-8089-exec-1] c.p.a.t.service.impl.TurnoServiceImpl    : Funcionario qa.cierre.20260814120717@municipio.pe llamando siguiente del área 27
+DEBUG: Guardando turno y registrando voz
+2026-08-14T12:09:53.588-05:00  INFO 14464 --- [atencion] [nio-8089-exec-6] c.p.a.turnos.controller.TurnoController  : DASHBOARD: Finalizando ticket ID 78
+2026-08-14T12:10:37.077-05:00  INFO 14464 --- [atencion] [nio-8089-exec-5] c.p.a.u.controller.UsuarioController     : POST /api/usuarios/login
+2026-08-14T12:10:37.079-05:00  INFO 14464 --- [atencion] [nio-8089-exec-5] c.p.a.u.service.impl.UsuarioServiceImpl  : Intento de login para: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:10:37.187-05:00  INFO 14464 --- [atencion] [nio-8089-exec-5] c.p.a.u.service.impl.UsuarioServiceImpl  : Login exitoso para: qa.cierre.20260814120717@municipio.pe
+2026-08-14T12:10:37.219-05:00  INFO 14464 --- [atencion] [nio-8089-exec-6] c.p.a.u.controller.UsuarioController     : POST /api/usuarios/login
+2026-08-14T12:10:37.220-05:00  INFO 14464 --- [atencion] [nio-8089-exec-6] c.p.a.u.service.impl.UsuarioServiceImpl  : Intento de login para: admin@municipio.pe
+2026-08-14T12:10:37.325-05:00  INFO 14464 --- [atencion] [nio-8089-exec-6] c.p.a.u.service.impl.UsuarioServiceImpl  : Login exitoso para: admin@municipio.pe
